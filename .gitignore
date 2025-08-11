@@ -1,0 +1,6 @@
+.venv/              # ignore your virtual environment folder
+__pycache__/        # ignore Python bytecode cache files
+*.pyc               # ignore compiled Python files
+.env                # ignore secrets file so it never goes to git
+data/               # ignore local data dumps (optional)
+logs/               # ignore local logs (optional)
