@@ -24,3 +24,18 @@ def get_env(key: str, default=None):
     Helper to read any environment variable (falls back to default if missing).
     """
     return os.environ.get(key, default)
+
+# --- simple state centroid lookup (expand as needed) ---
+STATE_COORDS = {
+    "NC": (35.7596, -79.0193),   # North Carolina
+    "AZ": (34.0489, -111.0937),  # Arizona
+    "CA": (36.7783, -119.4179),  # California
+    "TX": (31.9686, -99.9018),   # Texas
+    "NY": (42.9538, -75.5268),   # New York
+}
+
+def get_state_coords(state_alpha: str):
+    if state_alpha not in STATE_COORDS:
+        raise ValueError(f"Coords for state '{state_alpha}' not in STATE_COORDS. Add it in utils.py.")
+    return STATE_COORDS[state_alpha]
+
